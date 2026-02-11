@@ -6,7 +6,7 @@
 /*   By: sliziard <sliziard@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/07 20:25:30 by sliziard          #+#    #+#             */
-/*   Updated: 2026/02/07 20:32:37 by sliziard         ###   ########.fr       */
+/*   Updated: 2026/02/11 20:05:22 by sliziard         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,18 +41,18 @@ int main()
 	fillContainer(deq, -5, 5);
 
 	/* 0..9 */
-	testEasyFind(vec, 5,  "std::vector");
+	testEasyFind(vec, 5, "std::vector");
 	testEasyFind(vec, 42, "std::vector");
 	vec.clear();
 
 	/* 10..19 */
 	testEasyFind(lst, 15, "std::list");
-	testEasyFind(lst, 3,  "std::list");
+	testEasyFind(lst, 3, "std::list");
 	lst.clear();
 
 	/* -5..4 */
 	testEasyFind(deq, -3, "std::deque");
-	testEasyFind(deq, 7,  "std::deque");
+	testEasyFind(deq, 7, "std::deque");
 	deq.clear();
 
 	// --------------------------------------------------
@@ -68,15 +68,14 @@ int main()
 	fillContainer(deq, sparseValues, sparseValues + sparseSize);
 
 	testEasyFind(vec, 9999, "std::vector (sparse)");
-	testEasyFind(vec, 1,    "std::vector (sparse)");
+	testEasyFind(vec, 1, "std::vector (sparse)");
 
 	testEasyFind(lst, -100, "std::list (sparse)");
-	testEasyFind(lst, 50,   "std::list (sparse)");
+	testEasyFind(lst, 50, "std::list (sparse)");
 
-	testEasyFind(deq, 42,   "std::deque (sparse)");
-	testEasyFind(deq, -1,   "std::deque (sparse)");
+	testEasyFind(deq, 42, "std::deque (sparse)");
+	testEasyFind(deq, -1, "std::deque (sparse)");
 
-	title("End of tests");
 	return 0;
 }
 
