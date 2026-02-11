@@ -6,7 +6,7 @@
 /*   By: sliziard <sliziard@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 20:44:54 by sliziard          #+#    #+#             */
-/*   Updated: 2026/02/11 21:26:39 by sliziard         ###   ########.fr       */
+/*   Updated: 2026/02/11 21:43:42 by sliziard         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 #include <algorithm>
 #include <cstddef>
-#include <cstdint>
+#include <stdint.h>
 #include <limits>
 #include <vector>
 
