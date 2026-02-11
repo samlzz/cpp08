@@ -6,7 +6,7 @@
 /*   By: sliziard <sliziard@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 20:44:52 by sliziard          #+#    #+#             */
-/*   Updated: 2026/02/11 20:44:52 by sliziard         ###   ########.fr       */
+/*   Updated: 2026/02/11 21:25:59 by sliziard         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,9 +48,11 @@ public:
 	template<typename InputIterator>
 	void	addRange(InputIterator begin, InputIterator end)
 	{
-		if (_data.size() + std::distance(begin, end) > _capacity)
+		size_t	rangeSize = static_cast<size_t>(std::distance(begin, end));
+
+		if (_data.size() + rangeSize > _capacity)
 			throw FullException();
-		_data.insert(begin, end);
+		_data.insert(_data.end(), begin, end);
 	}
 
 	int32_t	shortestSpan(void) const;

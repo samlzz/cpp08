@@ -6,7 +6,7 @@
 /*   By: sliziard <sliziard@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 20:44:54 by sliziard          #+#    #+#             */
-/*   Updated: 2026/02/11 20:47:26 by sliziard         ###   ########.fr       */
+/*   Updated: 2026/02/11 21:26:39 by sliziard         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,10 @@
 Span::Span(): _capacity(0), _data()
 {}
 
-Span::Span(uint32_t n): _capacity(n), _data(n)
-{}
+Span::Span(uint32_t n): _capacity(n), _data()
+{
+	_data.reserve(n);
+}
 
 Span::Span(const Span &other)
 	: _capacity(other._capacity)
@@ -70,7 +72,7 @@ int32_t	Span::shortestSpan(void) const
 	int32_t					minSpan = std::numeric_limits<int32_t>::max();
 
 	std::sort(sorted.begin(), sorted.end());
-	for (size_t i = 1; i < _data.size(); ++i)
+	for (size_t i = 1; i < sorted.size(); ++i)
 	{
 		int32_t span = sorted[i] - sorted[i - 1];
 		if (span < minSpan)
