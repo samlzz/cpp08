@@ -1,0 +1,65 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   MutantStack.hpp                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sliziard <sliziard@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/02/11 20:51:24 by sliziard          #+#    #+#             */
+/*   Updated: 2026/02/11 21:17:10 by sliziard         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef __MUTANT_STACK_HPP__
+# define __MUTANT_STACK_HPP__
+
+# include <deque>
+# include <stack>
+
+template <typename T, typename Sequence = std::deque<T>>
+class MutantStack: public std::stack<T, Sequence> {
+
+public:
+	// ========================================================================
+	// Construction / Destruction
+	// ========================================================================
+	MutantStack() {}
+	MutantStack(const MutantStack& other) : std::stack<T, Sequence>(other) {}
+	~MutantStack() {}
+
+	// ========================================================================
+	// Operator
+	// ========================================================================
+	MutantStack& operator=(const MutantStack& other)
+	{
+		std::stack<T, Sequence>::operator=(other);
+		return *this;
+	}
+
+	// ========================================================================
+	// Iterators types
+	// ========================================================================
+	typedef typename Sequence::iterator			iterator;
+	typedef typename Sequence::const_iterator	const_iterator;
+	typedef typename Sequence::reverse_iterator	reverse_iterator;
+
+	// ? Exactly the same:
+	// typedef typename std::stack<T, Sequence>::container_type::iterator			iterator;
+	// typedef typename std::stack<T, Sequence>::container_type::const_iterator	const_iterator;
+
+	// ========================================================================
+	// Iterators accessor
+	// ========================================================================
+	iterator			begin()			{ return this->c.begin(); }
+	iterator			end()			{ return this->c.end(); }
+
+	const_iterator		begin() const	{ return this->c.begin(); }
+	const_iterator		end() const		{ return this->c.end(); }
+
+	reverse_iterator	rbegin() const	{ return this->c.rbegin(); }
+	reverse_iterator	rend() const	{ return this->c.rend(); }
+
+};
+
+
+#endif /* __MUTANT_STACK_HPP__ */
