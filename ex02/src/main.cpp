@@ -6,14 +6,16 @@
 /*   By: sliziard <sliziard@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 20:28:47 by sliziard          #+#    #+#             */
-/*   Updated: 2026/02/14 20:37:07 by sliziard         ###   ########.fr       */
+/*   Updated: 2026/02/15 21:23:21 by sliziard         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "MutantStack.hpp"
-
 #include <iostream>
 #include <vector>
+#include <stdint.h>
+
+#include "ContainerSelector.hpp"
+#include "MutantStack.hpp"
 
 static inline void	title(const std::string &s)
 {
@@ -27,7 +29,7 @@ int	main()
 	// --------------------------------------------------
 	title("Basic stack behavior");
 
-	MutantStack<int> mstack;
+	ContainerSelector<int32_t> mstack;
 
 	mstack.push(5);
 	mstack.push(17);
@@ -53,7 +55,7 @@ int	main()
 	// --------------------------------------------------
 	title("Const iteration");
 
-	const MutantStack<int> constStack(mstack);
+	const ContainerSelector<int32_t> constStack(mstack);
 	printIter(constStack);
 
 	// --------------------------------------------------
@@ -61,8 +63,8 @@ int	main()
 	// --------------------------------------------------
 	title("Copy / assign");
 
-	MutantStack<int> copy(mstack);
-	MutantStack<int> assigned;
+	ContainerSelector<int32_t> copy(mstack);
+	ContainerSelector<int32_t> assigned;
 	assigned = mstack;
 
 	printIter(copy, "Copy");
@@ -74,7 +76,7 @@ int	main()
 	// --------------------------------------------------
 	title("Custom container test");
 
-	MutantStack<int, std::vector<int> > vectorStack;
+	MutantStack<int32_t, std::vector<int32_t> > vectorStack;
 
 	vectorStack.push(10);
 	vectorStack.push(20);
