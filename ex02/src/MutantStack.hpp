@@ -6,13 +6,14 @@
 /*   By: sliziard <sliziard@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 20:51:24 by sliziard          #+#    #+#             */
-/*   Updated: 2026/02/14 20:37:35 by sliziard         ###   ########.fr       */
+/*   Updated: 2026/02/15 21:36:27 by sliziard         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef __MUTANT_STACK_HPP__
 # define __MUTANT_STACK_HPP__
 
+# include <cstddef>
 # include <deque>
 # include <iostream>
 # include <stack>
@@ -74,11 +75,13 @@ static void	printIter(const T &iter, const std::string &name = "")
 	if (!prefix.empty())
 		prefix += ' ';
 
+	size_t i = 0;
 	for (typename T::const_iterator it = iter.begin();
 		it != iter.end();
 		++it)
 	{
-		std::cout << prefix << *it << std::endl;
+		std::cout << prefix << "[" << i << "]: " << *it << std::endl;
+		++i;
 	}
 }
 
