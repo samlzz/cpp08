@@ -6,7 +6,7 @@
 /*   By: sliziard <sliziard@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/15 21:00:20 by sliziard          #+#    #+#             */
-/*   Updated: 2026/02/15 21:37:22 by sliziard         ###   ########.fr       */
+/*   Updated: 2026/02/15 21:58:39 by sliziard         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,6 @@ public:
 # else
 
 #  include "MutantStack.hpp"
-#  pragma message "ContainerSelector: using MutantStack."
 
 template <typename T>
 class ContainerSelector : public MutantStack<T>
