@@ -6,7 +6,7 @@
 /*   By: sliziard <sliziard@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 20:51:24 by sliziard          #+#    #+#             */
-/*   Updated: 2026/02/11 21:17:10 by sliziard         ###   ########.fr       */
+/*   Updated: 2026/02/14 20:37:35 by sliziard         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 # include <stack>
 # include <string>
 
-template <typename T, typename Sequence = std::deque<T>>
+template <typename T, typename Sequence = std::deque<T> >
 class MutantStack: public std::stack<T, Sequence> {
 
 public:
