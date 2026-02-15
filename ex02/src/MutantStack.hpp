@@ -14,7 +14,9 @@
 # define __MUTANT_STACK_HPP__
 
 # include <deque>
+# include <iostream>
 # include <stack>
+# include <string>
 
 template <typename T, typename Sequence = std::deque<T>>
 class MutantStack: public std::stack<T, Sequence> {
@@ -60,6 +62,25 @@ public:
 	reverse_iterator	rend() const	{ return this->c.rend(); }
 
 };
+
+// ========================================================================
+// Print helper
+// ========================================================================
+
+template <typename T>
+static void	printIter(const T &iter, const std::string &name = "")
+{
+	std::string prefix(name);
+	if (!prefix.empty())
+		prefix += ' ';
+
+	for (typename T::const_iterator it = iter.begin();
+		it != iter.end();
+		++it)
+	{
+		std::cout << prefix << *it << std::endl;
+	}
+}
 
 
 #endif /* __MUTANT_STACK_HPP__ */
