@@ -94,9 +94,11 @@ endif
 OUT := $(if $(BIN_DIR),$(BIN_DIR),./)$(NAME)
 
 export VERBOSE    := false
-export P := @
+export P          := @
+export SUB_OUT    := /dev/null
 ifeq ($(VERBOSE),true)
-	P :=
+	P       :=
+	SUB_OUT := /dev/stdout
 endif
 
 # =============================================================================
@@ -142,6 +144,14 @@ fclean: clean
 .PHONY: re
 re: fclean all
 
+.PHONY: list
+list: fclean
+	$(P)$(MAKE) CXXFLAGS="$(CXXFLAGS) -DUSE_LIST"
+
+.PHONY: vector
+vector: fclean
+	$(P)$(MAKE) CXXFLAGS="$(CXXFLAGS) -DUSE_VECTOR"
+
 .PHONY: run
 run: $(OUT)
 ifneq ($(suffix $(NAME)), .a)
@@ -149,3 +159,22 @@ ifneq ($(suffix $(NAME)), .a)
 else
 	@echo "Nothing to run for a static library: $(OUT)"
 endif
+
+.PHONY: diff
+diff:
+	$(P)$(MAKE) re &> $(SUB_OUT)
+	$(P)$(OUT) > mutantStack_output.tmp
+	$(P)$(MAKE) list &> $(SUB_OUT)
+	$(P)$(OUT) > list_output.tmp
+	$(P)$(MAKE) vector &> $(SUB_OUT)
+	$(P)$(OUT) > vector_output.tmp
+
+	$(P)if diff mutantStack_output.tmp list_output.tmp \
+		&& diff mutantStack_output.tmp vector_output.tmp; then \
+		echo "OK: same output for the 3 containers"; \
+	else \
+		echo "KO: output between containers differs"; \
+	fi
+
+	$(P)$(RM) *_output.tmp
+	$(P)$(MAKE) fclean > $(SUB_OUT)
